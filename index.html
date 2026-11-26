@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سكينة | Sakina Real Estate — منصة العقارات الذكية</title>
+
+  <!-- خط عربي حديث وأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  <!-- ملف التنسيقات -->
+  <link rel="stylesheet" href="style.css?v=13" />
+</head>
+<body>
+  <!-- طبقة التوهج التي تتبع الإصبع أو الماوس -->
+  <div id="touch-glow" class="touch-glow" aria-hidden="true"></div>
+  <!-- حاوية لحلقات التموج عند الضغط -->
+  <div id="ripple-container" class="ripple-container" aria-hidden="true"></div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="topbar" id="topHeader">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="SakinaApp.navigate('home')">
+        <span class="brand-badge">س</span>
+        <div>
+          <div class="brand-title">سكينة <span>SAKINA</span></div>
+          <small class="brand-sub">حلول عقارية ذكية ومتكاملة</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+        <button class="nav-btn active" data-section="home" onclick="SakinaApp.navigate('home')">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> الرئيسية
+        </button>
+        <button class="nav-btn" data-section="properties" onclick="SakinaApp.navigate('properties')">
+          <i class="fa-solid fa-building" aria-hidden="true"></i> العقارات والغرف
+        </button>
+        <button class="nav-btn" data-section="favorites" onclick="SakinaApp.navigate('favorites')">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i> المفضلة
+        </button>
+        <button class="nav-btn" data-section="map" onclick="SakinaApp.navigate('map')">
+          <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> الخريطة التفاعلية
+        </button>
+        <button class="nav-btn" data-section="calculators" onclick="SakinaApp.navigate('calculators')">
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i> الحاسبات
+        </button>
+        <button class="nav-btn" data-section="guide" onclick="SakinaApp.navigate('guide')">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i> دليل الموقع
+        </button>
+        <button class="nav-btn" data-section="database" onclick="SakinaApp.navigate('database')">
+          <i class="fa-solid fa-database" aria-hidden="true"></i> الداتا بيز المعزولة
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="languageToggleBtn" onclick="SakinaApp.toggleLanguage()" aria-label="Change language">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i> English
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" onclick="SakinaApp.toggleTheme()" aria-label="Toggle color theme" title="Toggle color theme">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn" id="voiceBtn" title="استمع إلى شرح الموقع" aria-label="استمع إلى شرح الموقع" onclick="SakinaApp.speakSiteGuide()">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn" id="glowToggleBtn" title="تفعيل أو إيقاف تأثير الإضاءة" aria-label="تفعيل أو إيقاف تأثير الإضاءة" aria-pressed="true" onclick="SakinaApp.toggleGlow()">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn accent" onclick="SakinaApp.openCompareModal()">
+          <i class="fa-solid fa-scale-unbalanced" aria-hidden="true"></i> المقارنة (<span id="compareCount">0</span>/3)
+        </button>
+      </div>
+    </div>
+
+    <!-- مؤشر القسم النشط والعزل -->
+    <div class="isolation-bar">
+      <div class="container isolation-inner">
+        <span>القسم النشط حالياً: <strong id="activeSectionLabel">الرئيسية</strong></span>
+        <span class="isolation-chip" id="isolationStatus">وضع العزل نشط: بيانات الأيقونة المفتوحة فقط هي المفعّلة</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container main-content" id="appMain">
+    <!-- قسم الرئيسية -->
+    <section id="section-home" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> تجربة عقارية تفاعلية باللغة العربية</span>
+          <h1>اكتشف مسكنك المثالي في <span>سكينة</span> بجولات داخلية وحسابات دقيقة</h1>
+          <p>
+            تصفح وحدات حقيقية بمواقع متعددة، تنقّل بين الغرف في جولة داخلية ثلاثية الأبعاد،
+            احسب الأقساط والعائد الاستثماري وتكلفة التشطيب، وتواصل فوراً عبر واتساب أو مع المساعد الذكي.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="SakinaApp.openAffordabilityModal()"><i class="fa-solid fa-wallet" aria-hidden="true"></i> احسب قدرتك الشرائية</button>
+            <button class="btn btn-primary" onclick="SakinaApp.navigate('properties')">استعراض العقارات والغرف</button>
+            <button class="btn btn-secondary" onclick="SakinaApp.navigate('map')">فتح الخريطة المتجاوبة</button>
+            <button class="btn btn-secondary" onclick="SakinaApp.speakSiteGuide()"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> استمع إلى شرح الموقع</button>
+            <button class="btn btn-outline" onclick="SakinaApp.openBookingModal()">حجز معاينة مجانية</button>
+          </div>
+
+          <div class="stats-grid" id="homeStats">
+            <!-- يتم ملؤها ديناميكياً عند فتح قسم الرئيسية فقط -->
+          </div>
+          <div class="home-market-panel">
+            <h2>لمحة عن العقارات المعروضة</h2>
+            <div class="home-market-bars" id="homeMarketBars"></div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" id="homeFeaturedBox">
+          <!-- وحدة مميزة تُحمّل عند فتح الرئيسية -->
+        </div>
+      </div>
+
+      <!-- سجل حجوزات المعاينات -->
+      <div class="panel mt-24">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> مواعيد المعاينات والاستشارات المحجوزة</h2>
+            <p class="muted">يتم تحديث السجل تلقائياً عند حجز أي معاينة أو استشارة</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="SakinaApp.openBookingModal()">+ حجز موعد جديد</button>
+        </div>
+        <div id="bookingsList" class="bookings-list"></div>
+      </div>
+    </section>
+
+    <!-- قسم العقارات والغرف -->
+    <section id="section-properties" class="page-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-building" aria-hidden="true"></i> العقارات والشقق والغرف</h2>
+            <p class="muted">اختر أي وحدة لمشاهدة صور غرفها وتشغيل الجولة الداخلية المتحركة</p>
+          </div>
+          <div class="quick-filter-pills">
+            <button class="chip-btn active" data-fav="all" onclick="SakinaApp.setFavFilter('all', this)">الكل</button>
+            <button class="chip-btn" data-fav="fav" onclick="SakinaApp.setFavFilter('fav', this)"><i class="fa-solid fa-heart" aria-hidden="true"></i> المفضلة</button>
+            <button class="chip-btn" id="hideViewedBtn" onclick="SakinaApp.toggleHideViewed()"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> إخفاء العقارات التي شاهدتها</button>
+          </div>
+        </div>
+
+        <!-- شريط البحث والفلترة -->
+        <div class="filters-grid">
+          <input
+            type="text"
+            id="searchInput"
+            class="input"
+            placeholder="ابحث باسم العقار، الحي، أو المدينة..."
+            oninput="SakinaApp.renderPropertiesView()"
+          />
+          <select id="typeFilter" class="input" onchange="SakinaApp.renderPropertiesView()">
+            <option value="all">كل أنواع الوحدات</option>
+            <option value="شقة">شقة</option>
+            <option value="فيلا">فيلا</option>
+            <option value="بنتهاوس">بنتهاوس</option>
+            <option value="تاون هاوس">تاون هاوس</option>
+            <option value="دوبلكس">دوبلكس</option>
+            <option value="تجاري / إداري">تجاري / إداري</option>
+          </select>
+          <select id="deliveryFilter" class="input" onchange="SakinaApp.renderPropertiesView()">
+            <option value="all">كل حالات التسليم</option>
+            <option value="استلام فوري">استلام فوري</option>
+            <option value="تحت الإنشاء">تحت الإنشاء</option>
+          </select>
+          <input type="number" id="minAreaFilter" class="input" min="0" placeholder="أقل مساحة (م²)" oninput="SakinaApp.renderPropertiesView()" />
+          <input type="number" id="maxAreaFilter" class="input" min="0" placeholder="أكبر مساحة (م²)" oninput="SakinaApp.renderPropertiesView()" />
+          <select id="displayCurrency" class="input" aria-label="عملة العرض" onchange="SakinaApp.setDisplayCurrency(this.value)">
+            <option value="EGP">EGP — جنيه مصري</option>
+            <option value="USD" disabled>USD — دولار أمريكي</option>
+            <option value="SAR" disabled>SAR — ريال سعودي</option>
+          </select>
+          <select id="displayAreaUnit" class="input" aria-label="وحدة المساحة" onchange="SakinaApp.setDisplayAreaUnit(this.value)">
+            <option value="m2">متر مربع</option>
+            <option value="ft2">قدم مربع</option>
+            <option value="feddan">فدان</option>
+            <option value="qirat">قيراط</option>
+          </select>
+          <div class="range-box">
+            <label for="maxPriceRange">الحد الأقصى للسعر: <strong id="maxPriceLabel">25,000,000 ج.م</strong></label>
+            <input
+              type="range"
+              id="maxPriceRange"
+              min="1500000"
+              max="25000000"
+              step="500000"
+              value="25000000"
+              oninput="SakinaApp.onPriceRangeChange(this.value)"
+            />
+          </div>
+          <p id="exchangeRateStatus" class="muted mt-12" aria-live="polite"></p>
+          <button class="btn btn-outline btn-sm" onclick="SakinaApp.saveSearchAlert()"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> <i class="fa-solid fa-bell" aria-hidden="true"></i> حفظ البحث والتنبيه</button>
+        </div>
+        <div class="quick-sort-row" role="group" aria-label="فرز العقارات">
+          <button class="chip-btn active" data-sort="default" onclick="SakinaApp.setPropertySort('default', this)"><i class="fa-solid fa-list" aria-hidden="true"></i> الترتيب الافتراضي</button>
+          <button class="chip-btn" data-sort="price" onclick="SakinaApp.setPropertySort('price', this)"><i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i> الأقل سعراً</button>
+          <button class="chip-btn" data-sort="newest" onclick="SakinaApp.setPropertySort('newest', this)"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> الأحدث إضافة</button>
+          <button class="chip-btn" data-sort="area" onclick="SakinaApp.setPropertySort('area', this)"><i class="fa-solid fa-maximize" aria-hidden="true"></i> الأكبر مساحة</button>
+        </div>
+        <div id="affordabilityStatus" class="saved-searches-list" hidden></div>
+        <div id="savedSearchAlerts" class="saved-searches-list"></div>
+      </div>
+
+      <div id="propertiesGrid" class="properties-grid mt-20"></div>
+    </section>
+
+    <section id="section-favorites" class="page-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-heart" aria-hidden="true"></i> العقارات المفضلة</h2>
+            <p class="muted">كل العقارات التي حفظتها للرجوع إليها ومقارنتها لاحقاً.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="SakinaApp.navigate('properties')">استعراض العقارات</button>
+        </div>
+      </div>
+      <div id="favoritesGrid" class="properties-grid mt-20"></div>
+    </section>
+
+    <section id="section-guide" class="page-section">
+      <div class="panel site-guide">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> دليل استخدام سكينة</h2>
+            <p class="muted">تعرف على الأقسام والأدوات، أو استمع إلى شرح صوتي باللغة المختارة.</p>
+          </div>
+          <button class="btn btn-primary" onclick="SakinaApp.speakSiteGuide()"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> استمع إلى شرح الموقع</button>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <h3>الرئيسية والتنقل</h3>
+            <p>تعرض الرئيسية ملخص العقارات والفيلات والعقار المميز ومواعيد المعاينات. استخدم شريط التنقل للانتقال بين الأقسام، وتظهر بيانات القسم الذي فتحته فقط.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-filter" aria-hidden="true"></i>
+            <h3>البحث والفرز</h3>
+            <p>ابحث بالاسم أو المنطقة، وصفِّ حسب النوع والتسليم والسعر والمساحة. رتّب النتائج بالسعر الأقل أو الأحدث أو المساحة الأكبر، وأخفِ ما شاهدته أو غيّر وحدة المساحة.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+            <h3>تفاصيل الوحدة والجولة</h3>
+            <p>افتح البطاقة لمشاهدة الغرف والجولة الداخلية والمرافق والعدادات والمصاريف ومقارنة سعر المتر. اقرأ التفاصيل صوتياً بالعربية، شارك الرابط، أو أبلغ عن إعلان غير متاح. شارة المالك المباشر غير مؤكدة بشكل مستقل.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <h3>المفضلة والمقارنة</h3>
+            <p>احفظ الوحدات بزر القلب لتجدها في المفضلة. أضف حتى ثلاث وحدات إلى شريط المقارنة، ثم اضغط «قارن الآن» لمراجعة خصائصها معاً.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <h3>حفظ البحث والتنبيهات</h3>
+            <p>احفظ فلاتر بحثك لتتابعها، واستقبل إشعاراً من المتصفح عند إضافة عقار جديد يطابقها إذا منحت الموقع إذن الإشعارات.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+            <h3>الخريطة التفاعلية</h3>
+            <p>صفِّ العقارات حسب النوع، أظهر كل المواقع، أو اختر دبوساً لعرض تفاصيل الوحدة. ويمكنك تكبير الخريطة إلى ملء الشاشة.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+            <h3>الحاسبات والتخطيط المالي</h3>
+            <p>قدّر القدرة الشرائية والأقساط والعائد الإيجاري وتكلفة التشطيب والفرش، وقارن بين الإيجار والتمليك. النتائج تقديرية وليست عرضاً مالياً.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <h3>المواعيد والتواصل</h3>
+            <p>احجز معاينة واختر طريقة أو وقت التواصل. استفسر عبر واتساب، وتذكّر أن سجلات الحجوزات والبلاغات محفوظة محلياً في هذا المتصفح.</p>
+          </article>
+          <article class="guide-card">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <h3>قاعدة البيانات والإعدادات</h3>
+            <p>أضف الإعلانات أو عدّلها واحذفها واستورد بياناتك أو صدّرها. بدّل اللغة والوضع النهاري أو الليلي والإضاءة من الأيقونات، واسأل مساعد سكينة عند الحاجة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الخريطة التفاعلية المتجاوبة -->
+    <section id="section-map" class="page-section">
+      <div class="panel">
+        <div class="panel-header map-header">
+          <div>
+            <h2><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> الخريطة التفاعلية المتجاوبة مع جميع الشاشات</h2>
+            <p class="muted">
+              تتكيف تلقائياً مع مقاس الهاتف والتابلت والكمبيوتر وتغيير اتجاه الشاشة — المقاس الحالي:
+              <strong id="viewportBadge">--</strong>
+            </p>
+          </div>
+          <div class="map-controls">
+            <select id="mapTypeFilter" class="input input-sm" onchange="SakinaApp.renderMapView()">
+              <option value="all">كل المواقع</option>
+              <option value="شقة">شقق</option>
+              <option value="فيلا">فيلات</option>
+              <option value="بنتهاوس">بنتهاوس</option>
+              <option value="تاون هاوس">تاون هاوس</option>
+              <option value="دوبلكس">دوبلكس</option>
+              <option value="تجاري / إداري">تجاري / إداري</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" onclick="SakinaApp.fitAllMapMarkers()">إظهار كل المواقع</button>
+            <button class="btn btn-primary btn-sm" onclick="SakinaApp.toggleMapFullscreen()"><i class="fa-solid fa-expand" aria-hidden="true"></i> ملء الشاشة</button>
+          </div>
+        </div>
+
+        <div id="mapStage" class="map-stage">
+          <div id="sakinaMap" class="sakina-map"></div>
+        </div>
+
+        <div id="mapSelectedCard" class="map-info-card mt-16">
+          <span class="muted">اضغط على أي دبوس داخل الخريطة لعرض تفاصيل الوحدة وفتح غرفها أو حجز معاينة.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الحاسبات الذكية -->
+    <section id="section-calculators" class="page-section">
+      <div class="panel">
+        <div class="calc-tabs">
+          <button class="tab-btn active" data-calc="installment" onclick="SakinaApp.switchCalcTab('installment', this)">
+            <i class="fa-solid fa-credit-card" aria-hidden="true"></i> حاسبة الأقساط
+          </button>
+          <button class="tab-btn" data-calc="roi" onclick="SakinaApp.switchCalcTab('roi', this)">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> العائد الاستثماري والإيجار
+          </button>
+          <button class="tab-btn" data-calc="finishing" onclick="SakinaApp.switchCalcTab('finishing', this)">
+            <i class="fa-solid fa-palette" aria-hidden="true"></i> التشطيب والفرش
+          </button>
+          <button class="tab-btn" data-calc="rent-buy" onclick="SakinaApp.switchCalcTab('rent-buy', this)">
+            <i class="fa-solid fa-scale-unbalanced" aria-hidden="true"></i> إيجار أم تمليك؟
+          </button>
+        </div>
+
+        <!-- 1. حاسبة الأقساط -->
+        <div id="calc-installment" class="calc-pane active">
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <label>اختيار وحدة جاهزة (اختياري)</label>
+              <select id="calcPropertySelect" class="input" onchange="SakinaApp.applyPropertyToInstallment(this.value)"></select>
+
+              <label>إجمالي سعر العقار (ج.م)</label>
+              <input type="number" id="instPrice" class="input" value="6500000" min="100000" step="50000" oninput="SakinaApp.calculateInstallment()" />
+
+              <label>نسبة المقدم (%)</label>
+              <input type="number" id="instDownPct" class="input" value="20" min="0" max="90" step="5" oninput="SakinaApp.calculateInstallment()" />
+
+              <label>مدة التقسيط (بالسنوات)</label>
+              <input type="number" id="instYears" class="input" value="6" min="1" max="15" oninput="SakinaApp.calculateInstallment()" />
+
+              <label>دورية السداد</label>
+              <select id="instFrequency" class="input" onchange="SakinaApp.calculateInstallment()">
+                <option value="monthly">شهري</option>
+                <option value="quarterly">ربع سنوي (كل 3 أشهر)</option>
+                <option value="annual">سنوي</option>
+              </select>
+
+              <label>نسبة الفائدة / الزيادة السنوية (%)</label>
+              <input type="number" id="instRate" class="input" value="0" min="0" max="35" step="0.5" oninput="SakinaApp.calculateInstallment()" />
+            </div>
+
+            <div class="calc-result-box">
+              <h3>ملخص خطة السداد</h3>
+              <div id="instSummaryCards" class="result-metrics"></div>
+              <pre id="instSummaryText" class="summary-pre"></pre>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm" onclick="SakinaApp.copyText(document.getElementById('instSummaryText').textContent)">
+                  <i class="fa-solid fa-clipboard" aria-hidden="true"></i> نسخ الملخص
+                </button>
+                <button class="btn btn-whatsapp btn-sm" onclick="SakinaApp.sendWhatsAppText(document.getElementById('instSummaryText').textContent)">
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> إرسال عبر واتساب
+                </button>
+              </div>
+              <div class="table-wrap mt-16">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>القسط</th>
+                      <th>المتبقي التقديري</th>
+                    </tr>
+                  </thead>
+                  <tbody id="instScheduleBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. حاسبة العائد الاستثماري والإيجار -->
+        <div id="calc-roi" class="calc-pane">
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <label>سعر الشراء / الاستثمار (ج.م)</label>
+              <input type="number" id="roiPrice" class="input" value="7500000" min="200000" step="100000" oninput="SakinaApp.calculateROI()" />
+
+              <label>الإيجار الشهري المتوقع (ج.م)</label>
+              <input type="number" id="roiMonthlyRent" class="input" value="42000" min="1000" step="1000" oninput="SakinaApp.calculateROI()" />
+
+              <label>نسبة المصاريف السنوية والصيانة والإشغال (%)</label>
+              <input type="number" id="roiExpensePct" class="input" value="15" min="0" max="60" step="1" oninput="SakinaApp.calculateROI()" />
+            </div>
+
+            <div class="calc-result-box">
+              <h3>تحليل العائد الاستثماري (ROI)</h3>
+              <div id="roiMetrics" class="result-metrics"></div>
+              <pre id="roiSummaryText" class="summary-pre"></pre>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm" onclick="SakinaApp.copyText(document.getElementById('roiSummaryText').textContent)">
+                  <i class="fa-solid fa-clipboard" aria-hidden="true"></i> نسخ التحليل
+                </button>
+                <button class="btn btn-whatsapp btn-sm" onclick="SakinaApp.sendWhatsAppText(document.getElementById('roiSummaryText').textContent)">
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> مشاركة عبر واتساب
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. حاسبة التشطيب والفرش -->
+        <div id="calc-finishing" class="calc-pane">
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <label>مساحة الوحدة (م²)</label>
+              <input type="number" id="finArea" class="input" value="165" min="30" max="2000" step="5" oninput="SakinaApp.calculateFinishing()" />
+
+              <label>مستوى التشطيب والفرش</label>
+              <select id="finTier" class="input" onchange="SakinaApp.calculateFinishing()">
+                <option value="3500">تشطيب قياسي عملي (3,500 ج.م / م²)</option>
+                <option value="6500" selected>تشطيب الترا لوكس متكامل (6,500 ج.م / م²)</option>
+                <option value="11000">تشطيب فاخر + فرش كامل (11,000 ج.م / م²)</option>
+              </select>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="finAc" checked onchange="SakinaApp.calculateFinishing()" />
+                <span>تكييفات مركزية / سبليت (+140,000 ج.م)</span>
+              </label>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="finKitchen" checked onchange="SakinaApp.calculateFinishing()" />
+                <span>مطبخ مجهز بالكامل (+180,000 ج.م)</span>
+              </label>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="finSmart" onchange="SakinaApp.calculateFinishing()" />
+                <span>نظام منزل ذكي Smart Home (+95,000 ج.م)</span>
+              </label>
+            </div>
+            <div class="calc-result-box">
+              <h3>تقدير تكلفة التشطيب والفرش</h3>
+              <div id="finMetrics" class="result-metrics"></div>
+              <pre id="finSummaryText" class="summary-pre"></pre>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm" onclick="SakinaApp.copyText(document.getElementById('finSummaryText').textContent)">
+                  <i class="fa-solid fa-clipboard" aria-hidden="true"></i> نسخ التكلفة
+                </button>
+                <button class="btn btn-whatsapp btn-sm" onclick="SakinaApp.sendWhatsAppText(document.getElementById('finSummaryText').textContent)">
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> إرسال عبر واتساب
+                </button>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div id="calc-rent-buy" class="calc-pane">
+            <div class="calc-layout">
+              <div class="calc-inputs">
+                <label for="rbRent">الإيجار الشهري الحالي (ج.م)</label>
+                <input type="number" id="rbRent" class="input" value="12000" min="0" step="500" oninput="SakinaApp.calculateRentBuy()" />
+                <label for="rbDown">مقدم التمليك (ج.م)</label>
+                <input type="number" id="rbDown" class="input" value="1000000" min="0" step="50000" oninput="SakinaApp.calculateRentBuy()" />
+                <label for="rbInstallment">القسط الشهري (ج.م)</label>
+                <input type="number" id="rbInstallment" class="input" value="35000" min="0" step="1000" oninput="SakinaApp.calculateRentBuy()" />
+                <label for="rbYears">فترة المقارنة (سنوات)</label>
+                <input type="number" id="rbYears" class="input" value="5" min="1" max="30" oninput="SakinaApp.calculateRentBuy()" />
+              </div>
+              <div class="calc-result-box">
+                <h3>مقارنة تقديرية للتكلفة</h3>
+                <div id="rentBuyMetrics" class="result-metrics"></div>
+                <pre id="rentBuySummary" class="summary-pre"></pre>
+                <p class="muted">المقارنة لا تحتسب قيمة إعادة البيع أو الزيادة السنوية للإيجار والرسوم والصيانة؛ استشر مختصاً قبل اتخاذ القرار.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- قسم الداتا بيز المعزولة -->
+    <section id="section-database" class="page-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2><i class="fa-solid fa-database" aria-hidden="true"></i> إدارة قاعدة البيانات المعزولة (SakinaDB)</h2>
+            <p class="muted">
+              تُحمّل بيانات هذا القسم فقط عند فتح أيقونته، وتحفظ التعديلات محلياً في المتصفح مع إمكانية التصدير والاستيراد.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="SakinaApp.exportDatabaseJSON()"><i class="fa-solid fa-download" aria-hidden="true"></i> تصدير JSON</button>
+            <label class="btn btn-outline btn-sm file-label">
+              <i class="fa-solid fa-upload" aria-hidden="true"></i> استيراد JSON
+              <input type="file" accept="application/json" hidden onchange="SakinaApp.importDatabaseJSON(event)" />
+            </label>
+            <button class="btn btn-danger btn-sm" onclick="SakinaApp.resetDatabase()"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> استعادة الافتراضي</button>
+          </div>
+        </div>
+
+        <!-- نموذج إضافة وحدة جديدة -->
+        <form id="addPropertyForm" class="db-form mt-16" onsubmit="SakinaApp.handleAddProperty(event)">
+          <input type="text" id="newTitle" class="input" placeholder="اسم الوحدة (مثال: شقة مطلة على اللاجون)" required />
+          <input type="text" id="newCity" class="input" placeholder="المدينة / الحي (مثال: الشيخ زايد)" required />
+          <select id="newType" class="input">
+            <option value="شقة">شقة</option>
+            <option value="فيلا">فيلا</option>
+            <option value="بنتهاوس">بنتهاوس</option>
+            <option value="تاون هاوس">تاون هاوس</option>
+            <option value="دوبلكس">دوبلكس</option>
+            <option value="تجاري / إداري">تجاري / إداري</option>
+          </select>
+          <input type="number" id="newPrice" class="input" placeholder="السعر بالجنيه" min="500000" required />
+          <input type="number" id="newArea" class="input" placeholder="المساحة (م²)" min="25" required />
+          <input type="number" id="newRooms" class="input" placeholder="عدد الغرف" min="1" max="15" value="3" required />
+          <label class="checkbox-line"><input type="checkbox" id="newOwnerDirect" /><span><i class="fa-solid fa-user-check" aria-hidden="true"></i> مالك مباشرة - بدون عمولة (بعد التحقق)</span></label>
+          <label for="newMaintenance">وديعة الصيانة</label>
+          <select id="newMaintenance" class="input"><option value="unknown">غير محدد</option><option value="included">شاملة</option><option value="excluded">غير شاملة</option></select>
+          <label for="newMeters">عدادات المرافق</label>
+          <select id="newMeters" class="input"><option value="unknown">غير محدد</option><option value="included">شاملة</option><option value="excluded">غير شاملة</option></select>
+          <label for="newParking">الجراج</label>
+          <select id="newParking" class="input"><option value="unknown">غير محدد</option><option value="included">شامل</option><option value="excluded">غير شامل</option></select>
+          <select id="newDelivery" class="input">
+            <option value="استلام فوري">استلام فوري</option>
+            <option value="تحت الإنشاء">تحت الإنشاء</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+ إضافة للقاعدة</button>
+        </form>
+
+        <div class="table-wrap mt-20">
+          <table>
+            <thead>
+              <tr>
+                <th>المعرّف</th>
+                <th>الوحدة</th>
+                <th>الموقع</th>
+                <th>النوع</th>
+                <th>المساحة / الغرف</th>
+                <th>السعر</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تفاصيل العقار والغرف والجولة الداخلية -->
+  <div id="propertyModal" class="modal-backdrop" onclick="SakinaApp.closeModalOnBackdrop(event, 'propertyModal')">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="modalPropTitle">تفاصيل العقار</h3>
+        <button class="close-btn" onclick="SakinaApp.closeModal('propertyModal')">✕</button>
+      </div>
+      <div id="modalPropBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة مقارنة العقارات -->
+  <div id="compareModal" class="modal-backdrop" onclick="SakinaApp.closeModalOnBackdrop(event, 'compareModal')">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-scale-unbalanced" aria-hidden="true"></i> مقارنة الوحدات المختارة</h3>
+        <button class="close-btn" onclick="SakinaApp.closeModal('compareModal')">✕</button>
+      </div>
+      <div id="compareModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة حجز المعاينات -->
+  <div id="bookingModal" class="modal-backdrop" onclick="SakinaApp.closeModalOnBackdrop(event, 'bookingModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> حجز معاينة أو استشارة</h3>
+        <button class="close-btn" onclick="SakinaApp.closeModal('bookingModal')" aria-label="إغلاق">✕</button>
+      </div>
+      <form class="stack-form" onsubmit="SakinaApp.handleBookingSubmit(event)">
+        <label for="bookingProperty">العقار</label>
+        <select id="bookingProperty" class="input" required></select>
+        <label for="bookingName">الاسم</label>
+        <input id="bookingName" class="input" autocomplete="name" required />
+        <label for="bookingPhone">رقم الهاتف</label>
+        <input id="bookingPhone" class="input" type="tel" autocomplete="tel" required />
+        <label for="bookingType">نوع الموعد</label>
+        <select id="bookingType" class="input">
+          <option value="معاينة ميدانية">معاينة ميدانية</option>
+          <option value="استشارة هاتفية">استشارة هاتفية</option>
+        </select>
+        <label for="bookingDate">التاريخ والوقت</label>
+        <input id="bookingDate" class="input" type="datetime-local" required />
+        <label for="bookingContactPreference"><i class="fa-solid fa-business-time" aria-hidden="true"></i> وقت وطريقة التواصل</label>
+        <select id="bookingContactPreference" class="input">
+          <option value="morning">صباحاً</option>
+          <option value="evening">مساءً</option>
+          <option value="whatsapp">واتساب فقط</option>
+        </select>
+        <button class="btn btn-primary" type="submit">تأكيد الحجز</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="affordabilityModal" class="modal-backdrop" onclick="SakinaApp.closeModalOnBackdrop(event, 'affordabilityModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-wallet" aria-hidden="true"></i> احسب قدرتك الشرائية</h3>
+        <button class="close-btn" onclick="SakinaApp.closeModal('affordabilityModal')" aria-label="إغلاق">✕</button>
+      </div>
+      <form class="stack-form" onsubmit="SakinaApp.calculateAffordability(event)">
+        <label for="affordabilityMode">طريقة التقدير</label>
+        <select id="affordabilityMode" class="input" onchange="SakinaApp.updateAffordabilityInputs()">
+          <option value="budget">إجمالي الميزانية</option>
+          <option value="monthly">القسط الشهري المناسب</option>
+        </select>
+        <label for="affordabilityAmount" id="affordabilityAmountLabel">الميزانية المتاحة (ج.م)</label>
+        <input id="affordabilityAmount" class="input" type="number" min="1" step="50000" value="8000000" required />
+        <div id="affordabilityTerms" hidden>
+          <label for="affordabilityDownPct">نسبة المقدم (%)</label>
+          <input id="affordabilityDownPct" class="input" type="number" min="0" max="90" value="20" />
+          <label for="affordabilityYears">مدة التقسيط (سنوات)</label>
+          <input id="affordabilityYears" class="input" type="number" min="1" max="15" value="6" />
+        </div>
+        <button class="btn btn-primary" type="submit">اعرض العقارات المناسبة</button>
+      </form>
+      <p class="muted mt-12">التقدير تقريبي ويفترض أقساطاً متساوية دون فوائد أو رسوم.</p>
+    </div>
+  </div>
+
+  <div id="chatWidget" class="chat-widget" aria-label="المساعد الذكي">
+    <div class="chat-header">
+      <strong>🤖 مساعد سكينة</strong>
+      <button class="close-btn" onclick="SakinaApp.toggleChat(false)" aria-label="إغلاق المحادثة">✕</button>
+    </div>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+    <div class="chat-quick-prompts">
+      <button type="button" onclick="SakinaApp.askQuickPrompt('أرغب في معرفة العقارات المتاحة')">العقارات المتاحة</button>
+      <button type="button" onclick="SakinaApp.askQuickPrompt('كيف أحسب القسط؟')">حساب القسط</button>
+    </div>
+    <form class="chat-form" onsubmit="SakinaApp.handleChatSubmit(event)">
+      <input id="chatInput" class="input" placeholder="اكتب سؤالك هنا..." aria-label="رسالتك" required />
+      <button class="btn btn-primary btn-sm" type="submit">إرسال</button>
+    </form>
+  </div>
+  <div class="robot-dock">
+    <button class="robot-bubble" onclick="SakinaApp.toggleChat(true)">هل تحتاج مساعدة؟ اسأل مساعد سكينة</button>
+    <button class="robot-avatar" onclick="SakinaApp.toggleChat(true)" aria-label="فتح مساعد سكينة">🤖</button>
+  </div>
+  <a class="wa-float" href="https://wa.me/?text=مرحباً، أود الاستفسار عن العقارات" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+  <div id="quickCompareBar" class="quick-compare-bar" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js?v=2"></script>
+  <script defer src="translations.js?v=7"></script>
+  <script defer src="app.js?v=16"></script>
+</body>
+</html>
